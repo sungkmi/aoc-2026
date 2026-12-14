@@ -17,11 +17,12 @@ Lean 4 and J are the primary languages. Scala is an optional reference implement
   export JCONSOLE="$HOME/opt/j9.7/bin/jconsole"
   ```
   Adjust that path to your installation. J 9.7 is the intended baseline.
-- Python 3.10+ is used only for the cross-language runner; no Python puzzle implementations or third-party packages are needed.
+- Install [Scala CLI](https://scala-cli.virtuslab.org/) and Apple Command Line Tools (`xcode-select --install`) to build the Scala Native runner. Scala and Scala Native versions are pinned in `scripts/aoc.scala`.
 
 From the repository root:
 ```sh
-python3 scripts/aoc.py smoke
+./scripts/build.sh
+./aoc smoke
 ```
 
 The smoke test reads an invented input, checks a small Lean theorem and J idioms, and compares the two output lines with known expectations.
@@ -41,11 +42,11 @@ The smoke test reads an invented input, checks a small Lean theorem and J idioms
 6. Run both, check independently derived expectations, compare answers, and write a short retrospective.
 
 ```sh
-python3 scripts/aoc.py run lean 1
-python3 scripts/aoc.py run j 1
-python3 scripts/aoc.py test lean 1
-python3 scripts/aoc.py test j 1
-python3 scripts/aoc.py compare 1
+./aoc run lean 1
+./aoc run j 1
+./aoc test lean 1
+./aoc test j 1
+./aoc compare 1
 ```
 
 Pass an alternative input path as the final positional argument to run or compare.
@@ -59,9 +60,9 @@ For independently invented fixtures, create `tests/day01/case.in` and `tests/day
 Optional languages follow the same contract:
 - Scala CLI: `scala/Day01.scala`, invoked with `scala run ... -- INPUT`; set SCALA to override the executable.
 - Rust: a Cargo project in `rust/`, with a `day01` binary at `rust/src/bin/day01.rs`; set CARGO to override the executable.
-- Example: `python3 scripts/aoc.py compare 1 --languages lean j scala rust` after adding those implementations.
+- Example: `./aoc compare 1 --languages lean j scala rust` after adding those implementations.
 
-No Scala or Rust toolchain is required for the default workflow. No mathlib or external J add-ons are required initially; add dependencies deliberately when the learning task calls for them.
+Rebuild with `./scripts/build.sh` after editing the runner. The generated `./aoc` executable runs without a JVM. Only optional Scala and Rust solutions need their respective toolchains at run time. No mathlib or external J add-ons are required initially; add dependencies deliberately when the learning task calls for them.
 
 ## Learning material
 

@@ -14,7 +14,8 @@
 *.olean
 *.ilean
 
-# Optional Scala/Rust
+# Native runner and Scala/Rust builds
+/aoc
 .scala-build/
 .bsp/
 .metals/
