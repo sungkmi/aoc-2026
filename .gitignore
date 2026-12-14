@@ -1,0 +1,26 @@
+# Private Advent of Code data
+/inputs/*
+!/inputs/.gitkeep
+/tests/local/
+/answers/
+/.env
+/.env.*
+/.aoc-session
+.session
+*.local.*
+
+# Lean
+/lean/.lake/
+*.olean
+*.ilean
+
+# Optional Scala/Rust
+.scala-build/
+.bsp/
+.metals/
+/rust/target/
+
+# Local artifacts
+__pycache__/
+*.pyc
+.DS_Store
